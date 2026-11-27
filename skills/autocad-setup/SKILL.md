@@ -29,7 +29,7 @@ you can verify yourself.
    `list_instances`.
 4. Call `account` to check sign-in. On `not signed in`, tell the user to run
    `CONTROLLOGIN` at the AutoCAD command line, or
-   `npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.24 login` in a terminal. Both
+   `npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.27 login` in a terminal. Both
    open a browser for a one-click approval. You cannot sign in for them.
 5. Call `documents` to list open drawings. Most other tools need a `documentId` from it.
 

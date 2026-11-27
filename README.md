@@ -75,7 +75,7 @@ where it says otherwise.
 ## Sign in
 
 Control requires an account. From AutoCAD run `CONTROLLOGIN`, or from a terminal run
-`npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.24 login`. Either opens your
+`npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.27 login`. Either opens your
 browser, you approve the request once, and that machine is connected. `CONTROLSTATUS`
 shows what you have, `CONTROLACCOUNT` opens your account page, `CONTROLLOGOUT` forgets
 the key. No key is ever displayed or pasted, so your MCP client configuration holds no
