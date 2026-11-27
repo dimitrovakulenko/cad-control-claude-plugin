@@ -7,9 +7,9 @@ description: Get Control talking to a live AutoCAD session, and fix it when it i
 
 Control has three moving parts. Almost every failure is one of them being absent:
 
-1. **The MCP server** — installed into the plugin's own `node_modules` when the plugin
-   is installed or updated, and run from there, so it is running whenever the AutoCAD
-   tools are listed at all.
+1. **The MCP server** — launched with `npx` at one pinned version, so it is running
+   whenever the AutoCAD tools are listed at all. It needs Node on PATH; if the tools
+   are listed, it has it.
 2. **The ObjectARX plugin inside AutoCAD** — installed by the server's launcher, but
    loaded only when AutoCAD **starts**. A fresh install needs an AutoCAD restart.
 3. **A signed-in account** — one browser approval per machine, shared by every MCP
@@ -30,10 +30,11 @@ you can verify yourself.
 4. Call `account` to check sign-in. On `not signed in`, either run `account` with
    `action: "login"` — it opens a browser and returns a verification URL and code —
    or tell the user to type `CONTROLLOGIN` at the AutoCAD command line. Do not tell
-   them to run npx: this plugin already installed the server, and they may have no
-   Node on PATH. The approval is theirs to complete, and the server stops waiting
-   after a while, so if they confirm and `account` still reports no sign-in, start
-   `login` again rather than retrying the tool that failed.
+   them to run npx by hand: the server is already running and has put its executable
+   at a stable path, which is what `CONTROLLOGIN` uses. The approval is theirs to
+   complete, and the server stops waiting after a while, so if they confirm and
+   `account` still reports no sign-in, start `login` again rather than retrying the
+   tool that failed.
 5. Call `documents` to list open drawings. Most other tools need a `documentId` from it.
 
 ## What each refusal means

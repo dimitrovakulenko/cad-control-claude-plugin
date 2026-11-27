@@ -28,6 +28,9 @@ Supported releases: AutoCAD 2025, 2026 and 2027.
 
 ## Install
 
+Needs **Node.js 18 or newer** on PATH: the server is launched with `npx`, and a
+native Claude Code install does not bring Node with it.
+
 Enable the plugin, then restart Claude Code so it starts the MCP server. The first
 launch does the rest; `/cad-control:doctor` walks you through it and verifies each step.
 
@@ -36,15 +39,14 @@ launch does the rest; `/cad-control:doctor` walks you through it and verifies ea
 Control is a local bridge, and everything below happens on your own machine except
 where it says otherwise.
 
-- **Installs the MCP server from a lockfile.** The plugin's own `package.json`
-  declares `@dmytro-prototypes/cad-control-mcp-server` at one exact version, and
-  `package-lock.json` records its registry source and integrity hash. Claude Code
-  installs it into the plugin directory when you install or update the plugin, with
-  lifecycle scripts disabled, and then runs the installed file directly:
-  `node ${CLAUDE_PLUGIN_ROOT}/node_modules/@dmytro-prototypes/cad-control-mcp-server/bin/cli.js`.
-  npm fetches that package and the one platform binary it needs
-  (`...-darwin-arm64` or `...-win32-x64`) from the public npm registry; nothing is
-  downloaded at any later launch.
+- **Downloads and runs the MCP server with npx.** The server entry launches
+  `npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.27`, pinned to one exact
+  version. npx fetches that package and the one platform binary it needs
+  (`...-darwin-arm64` or `...-win32-x64`) from the public npm registry on first
+  launch and reuses its cache afterwards. Nothing is installed into the plugin
+  directory, so the plugin carries no `package.json` and no lockfile. **npx has to
+  be on PATH**, which means Node.js: a native Claude Code install does not provide
+  it.
 - **Copies the server binary to a stable path**, so npm cache changes do not break a
   running client: `~/Library/Application Support/Control/bin` on macOS,
   `%LOCALAPPDATA%\Programs\Control` on Windows.

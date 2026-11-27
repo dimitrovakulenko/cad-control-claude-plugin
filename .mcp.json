@@ -1,9 +1,10 @@
 {
   "mcpServers": {
     "cad-control": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/node_modules/@dmytro-prototypes/cad-control-mcp-server/bin/cli.js"
+        "-y",
+        "@dmytro-prototypes/cad-control-mcp-server@0.1.27"
       ]
     }
   }
