@@ -27,10 +27,13 @@ you can verify yourself.
    It is installed on every server launch, so the usual cause is that AutoCAD has not
    been restarted since the install. Ask the user to restart AutoCAD, then retry
    `list_instances`.
-4. Call `account` to check sign-in. On `not signed in`, tell the user to run
-   `CONTROLLOGIN` at the AutoCAD command line, or
-   `npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.27 login` in a terminal. Both
-   open a browser for a one-click approval. You cannot sign in for them.
+4. Call `account` to check sign-in. On `not signed in`, either run `account` with
+   `action: "login"` — it opens a browser and returns a verification URL and code —
+   or tell the user to type `CONTROLLOGIN` at the AutoCAD command line. Do not tell
+   them to run npx: this plugin already installed the server, and they may have no
+   Node on PATH. The approval is theirs to complete, and the server stops waiting
+   after a while, so if they confirm and `account` still reports no sign-in, start
+   `login` again rather than retrying the tool that failed.
 5. Call `documents` to list open drawings. Most other tools need a `documentId` from it.
 
 ## What each refusal means
