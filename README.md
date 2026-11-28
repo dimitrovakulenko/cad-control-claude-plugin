@@ -34,15 +34,11 @@ native Claude Code install does not bring Node with it.
 On Claude Code 2.1.275 or later, one step:
 
 ```
-/plugin install cad-control --marketplace dimitrovakulenko/cad-control-claude-plugin
+/plugin install cad-control --marketplace dimitrovakulenko/cad-claude-plugins
 ```
 
-All of Control's sibling plugins are also listed in one place, if you would rather add
-that marketplace and pick from it:
-
-```
-/plugin marketplace add dimitrovakulenko/claude-plugins
-```
+In Claude Desktop, add that marketplace from **Plugins → Add → Add marketplace**, then
+install **Control for AutoCAD** from its list.
 
 Then restart Claude Code so it starts the MCP server. The first launch does the rest;
 `/cad-control:doctor` walks you through it and verifies each step.
