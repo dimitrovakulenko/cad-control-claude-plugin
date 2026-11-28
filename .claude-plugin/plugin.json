@@ -9,6 +9,14 @@
   },
   "homepage": "https://cad-control.dmytro-prototypes.net",
   "repository": "https://github.com/dimitrovakulenko/cad-control-claude-plugin",
+  "network": {
+    "hosts": [
+      "registry.npmjs.org",
+      "cad-control.dmytro-prototypes.net",
+      "dwg-licensing-qvyfos3cwt7pe.azurewebsites.net",
+      "cadbridge-functions.azurewebsites.net"
+    ]
+  },
   "keywords": [
     "autocad",
     "cad",
