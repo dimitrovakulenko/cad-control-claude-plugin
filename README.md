@@ -31,8 +31,21 @@ Supported releases: AutoCAD 2025, 2026 and 2027.
 Needs **Node.js 18 or newer** on PATH: the server is launched with `npx`, and a
 native Claude Code install does not bring Node with it.
 
-Enable the plugin, then restart Claude Code so it starts the MCP server. The first
-launch does the rest; `/cad-control:doctor` walks you through it and verifies each step.
+On Claude Code 2.1.275 or later, one step:
+
+```
+/plugin install cad-control --marketplace dimitrovakulenko/cad-control-claude-plugin
+```
+
+All of Control's sibling plugins are also listed in one place, if you would rather add
+that marketplace and pick from it:
+
+```
+/plugin marketplace add dimitrovakulenko/claude-plugins
+```
+
+Then restart Claude Code so it starts the MCP server. The first launch does the rest;
+`/cad-control:doctor` walks you through it and verifies each step.
 
 ## What this plugin runs, installs and sends
 
