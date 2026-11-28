@@ -1,7 +1,7 @@
 {
   "name": "cad-control",
   "displayName": "Control for AutoCAD",
-  "version": "0.1.27",
+  "version": "0.1.28",
   "description": "Drive a live AutoCAD session from Claude: read and edit the drawing database, run commands and AutoLISP, plot to PDF, and capture the drawing as an image.",
   "author": {
     "name": "Dmytro Vakulenko",

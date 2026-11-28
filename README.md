@@ -40,7 +40,7 @@ Control is a local bridge, and everything below happens on your own machine exce
 where it says otherwise.
 
 - **Downloads and runs the MCP server with npx.** The server entry launches
-  `npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.27`, pinned to one exact
+  `npx -y @dmytro-prototypes/cad-control-mcp-server@0.1.28`, pinned to one exact
   version. npx fetches that package and the one platform binary it needs
   (`...-darwin-arm64` or `...-win32-x64`) from the public npm registry on first
   launch and reuses its cache afterwards. Nothing is installed into the plugin

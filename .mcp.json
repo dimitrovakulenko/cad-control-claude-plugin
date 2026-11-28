@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@dmytro-prototypes/cad-control-mcp-server@0.1.27"
+        "@dmytro-prototypes/cad-control-mcp-server@0.1.28"
       ]
     }
   }
