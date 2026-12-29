@@ -24,12 +24,9 @@ Supported releases: AutoCAD 2025, 2026 and 2027.
 
 1. AutoCAD 2025, 2026 or 2027 installed locally (Windows x64 or Apple Silicon macOS).
 2. A Control account. Control requires sign-in; see [Sign in](#sign-in).
-3. Node.js 18 or newer, which is what installs and runs the server.
+3. Internet access on first launch to download Control and, if needed, Node.js.
 
 ## Install
-
-Needs **Node.js 18 or newer** on PATH: the server is launched with `npx`, and a
-native Claude Code install does not bring Node with it.
 
 On Claude Code 2.1.275 or later, one step:
 
@@ -48,14 +45,16 @@ Then restart Claude Code so it starts the MCP server. The first launch does the 
 Control is a local bridge, and everything below happens on your own machine except
 where it says otherwise.
 
-- **Downloads and runs the MCP server with npx.** The server entry launches
+- **Finds or installs Node.js.** If the client cannot find a compatible Node.js
+  and npx, Control downloads Node.js from nodejs.org, verifies its SHA-256
+  checksum, and caches it in the current user's Control folder. This leaves
+  system settings unchanged. If the first download times out, reconnect.
+- **Downloads and runs the MCP server with npx.** The launcher runs
   `npx -y @dmytro-prototypes/cad-control-mcp-server@0.3.0`, pinned to one exact
   version. npx fetches that package and the one platform binary it needs
   (`...-darwin-arm64` or `...-win32-x64`) from the public npm registry on first
   launch and reuses its cache afterwards. Nothing is installed into the plugin
-  directory, so the plugin carries no `package.json` and no lockfile. **npx has to
-  be on PATH**, which means Node.js: a native Claude Code install does not provide
-  it.
+  directory.
 - **Copies the server binary to a stable path**, so npm cache changes do not break a
   running client: `~/Library/Application Support/Control/bin` on macOS,
   `%LOCALAPPDATA%\Programs\Control` on Windows.

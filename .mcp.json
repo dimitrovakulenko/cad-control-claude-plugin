@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "cad-control": {
-      "command": "npx",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/cad-control-launcher",
       "args": [
         "-y",
         "@dmytro-prototypes/cad-control-mcp-server@0.3.0"

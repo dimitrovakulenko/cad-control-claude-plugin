@@ -7,9 +7,9 @@ description: Get Control talking to a live AutoCAD session, and fix it when it i
 
 Control has three moving parts. Almost every failure is one of them being absent:
 
-1. **The MCP server** — launched with `npx` at one pinned version, so it is running
-   whenever the AutoCAD tools are listed at all. It needs Node on PATH; if the tools
-   are listed, it has it.
+1. **The MCP server** — the launcher downloads a private Node.js runtime if needed
+   and starts the pinned server with npx. First use needs access to nodejs.org
+   and the npm registry. Retry the connection if the download times out.
 2. **The ObjectARX plugin inside AutoCAD** — installed by the server's launcher, but
    loaded only when AutoCAD **starts**. A fresh install needs an AutoCAD restart.
 3. **A signed-in account** — one browser approval per machine, shared by every MCP

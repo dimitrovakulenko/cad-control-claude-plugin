@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+if [ "$(/usr/bin/uname -s)" != Darwin ] || { [ "$(/usr/bin/uname -m)" != arm64 ] && [ "$(/usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null || true)" != 1 ]; }; then
+    echo 'Control requires Apple Silicon macOS or Windows x64.' >&2
+    exit 1
+fi
+
+umask 077
+version=v24.24.0
+sha=a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14
+name=node-$version-darwin-arm64
+cache="$HOME/Library/Application Support/Control/runtime"
+bin="$cache/$name/bin"
+if [ ! -x "$bin/node" ] || [ ! -x "$bin/npx" ]; then
+    # Version manager shims can recurse or wait for input in desktop clients.
+    node=$(command -v node || true)
+    npx=${node%/*}/../lib/node_modules/npm/bin/npx-cli.js
+    if [ -f "$npx" ] && [ -x "$node" ] &&
+        "$node" -e 'process.exit(process.arch === "arm64" && parseInt(process.versions.node) >= 18 ? 0 : 1)' </dev/null 2>/dev/null; then
+        exec "$node" "$npx" "$@"
+    fi
+    /bin/mkdir -p "$cache"
+    stage=$(/usr/bin/mktemp -d "$cache/.install.XXXXXXXX")
+    trap '/bin/rm -rf "$stage"' EXIT
+    echo "Control: installing private Node.js $version from nodejs.org" >&2
+    /usr/bin/curl -fsS --max-time 120 "https://nodejs.org/dist/$version/$name.tar.gz" -o "$stage/node.tar.gz"
+    (cd "$stage" && printf '%s  node.tar.gz\n' "$sha" | /usr/bin/shasum -a 256 -c - >&2)
+    /usr/bin/tar -xzf "$stage/node.tar.gz" -C "$stage"
+    # Both clients can start together. Publish only a complete runtime.
+    /bin/mv "$stage/$name" "$cache/" || [ -x "$bin/npx" ]
+    /bin/rm -rf "$stage"
+    trap - EXIT
+fi
+export PATH="$bin:$PATH"
+exec "$bin/node" "$bin/npx" "$@"
