@@ -50,7 +50,7 @@ where it says otherwise.
   checksum, and caches it in the current user's Control folder. This leaves
   system settings unchanged. If the first download times out, reconnect.
 - **Downloads and runs the MCP server with npx.** The launcher runs
-  `npx -y @dmytro-prototypes/cad-control-mcp-server@0.3.0`, pinned to one exact
+  `npx -y @dmytro-prototypes/cad-control-mcp-server@0.3.1`, pinned to one exact
   version. npx fetches that package and the one platform binary it needs
   (`...-darwin-arm64` or `...-win32-x64`) from the public npm registry on first
   launch and reuses its cache afterwards. Nothing is installed into the plugin
