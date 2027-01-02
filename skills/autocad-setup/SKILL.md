@@ -67,9 +67,9 @@ Do not retry blindly:
 2. If something is parked, call `cancel`. It sends the equivalent of Escape in AutoCAD's
    own command context; `send_command` cannot cancel itself.
 3. `busy: timed-out command recovered; retry sendCommand` is safe to retry once.
-4. A modal dialog or palette cannot be dismissed by `cancel` on macOS — ask the user to
-   close it. On Windows, `cancel` also tries to close a visible modal popup owned by
-   AutoCAD, and never touches unrelated windows.
+4. On macOS, `cancel` requires a unique enabled native `Cancel` button in the active
+   modal or sheet. On Windows, it requests closure of an AutoCAD-owned modal popup.
+   Ask the user to close unsupported dialogs or modeless palettes.
 
 ## Registering other MCP clients
 
